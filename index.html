@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <link rel="icon" href="favicon_v2.png" type="image/png">
+  <meta charset="UTF-8">
+  <title>👄Voice🫦</title>
+  <style>
+    body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  justify-content: center;
+  align-items: center;
+  background: url('C.png') no-repeat center center;
+  background-size: cover;
+  perspective: 3000px;
+}
+
+    .carousel {
+      position: relative;
+      width: 1200px;
+      height: 700px;
+      transform-style: preserve-3d;
+      transform: rotateX(10deg) rotateY(-30deg);
+    }
+
+    .card {
+   position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 250px;       
+  height: 250px;      
+  overflow: visible;  
+  transform-style: preserve-3d;
+  transform-origin: center center -450px;
+  animation: rotate-cards 12s linear infinite;
+}
+
+.card img {
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  display: block;     
+}
+
+
+
+    /* 垂直円の配置 */
+    .card:nth-child(1) { --angle: 0deg; }
+    .card:nth-child(2) { --angle: 40deg; }
+    .card:nth-child(3) { --angle: 80deg; }
+    .card:nth-child(4) { --angle: 120deg; }
+    .card:nth-child(5) { --angle: 160deg; }
+    .card:nth-child(6) { --angle: 200deg; }
+    .card:nth-child(7) { --angle: 240deg; }
+    .card:nth-child(8) { --angle: 280deg; }
+    .card:nth-child(9) { --angle: 320deg; }
+
+    @keyframes rotate-cards {
+      0%   { transform: rotateX(calc(var(--angle))) translateZ(450px); }
+      100% { transform: rotateX(calc(var(--angle) - 360deg)) translateZ(450px); }
+    }
+
+      .carousel:hover .card:hover {
+  transform: scale(1.8) translateZ(50px);
+  z-index: 10;
+  filter: 
+    drop-shadow(0 0 40px rgba(175, 223, 228, 1))     
+    drop-shadow(0 0 100px rgba(255, 105, 180, 0.7)); 
+}
+
+    .carousel:hover .card:not(:hover) img {
+      filter: brightness(0.3);
+      transform: scale(1);
+    }
+
+    
+    .mask-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 500px;
+      height: 100%;
+      background: url('eto@asdfgxkvc (2).png') no-repeat right center;
+      background-size: cover;
+      pointer-events: auto;
+      z-index: 20;
+    }
+#nextBtn {
+  position: fixed;       /* 画面に固定 */
+  left: 1px;            /* 左端からの距離 */
+  top: 50%;              /* 画面中央 */
+  transform: translateY(-50%); /* 真ん中に揃える */
+  color: #fff;
+  font-size: 32px;
+  font-weight: 300;
+  cursor: pointer;
+  z-index: 1000;         /* カルーセルより前面 */
+  user-select: none;
+}
+
+  </style>
+</head>
+<body>
+<div class="carousel">
+  <div class="card" data-index="1">
+    <img src="./Human_Mouth_1.png" alt="Human Mouth 1">
+    <audio src="./mouth_1.mp3"></audio>
+  </div>
+  <div class="card" data-index="2">
+    <img src="./Human_Mouth_2.png" alt="Human Mouth 2">
+    <audio src="./mouth_2.mp3"></audio>
+  </div>
+  <div class="card" data-index="3">
+    <img src="./Human_Mouth_3.png" alt="Human Mouth 3">
+    <audio src="./mouth_3.mp3"></audio>
+  </div>
+  <div class="card" data-index="4">
+    <img src="./Human_Mouth_4.png" alt="Human Mouth 4">
+    <audio src="./mouth_4.mp3"></audio>
+  </div>
+  <div class="card" data-index="5">
+    <img src="./Human_Mouth_5.png" alt="Human Mouth 5">
+    <audio src="./mouth_5.mp3"></audio>
+  </div>
+  <div class="card" data-index="6">
+    <img src="./Human_Mouth_6.png" alt="Human Mouth 6">
+    <audio src="./mouth_6.mp3"></audio>
+  </div>
+  <div class="card" data-index="7">
+    <img src="./Human_Mouth_7.png" alt="Human Mouth 7">
+    <audio src="./mouth_7.mp3"></audio>
+  </div>
+  <div class="card" data-index="8">
+    <img src="./Human_Mouth_8.png" alt="Human Mouth 8">
+    <audio src="./mouth_8.mp3"></audio>
+  </div>
+  <div class="card" data-index="9">
+    <img src="./Human_Mouth_9.png" alt="Human Mouth 9">
+    <audio src="./mouth_9.mp3"></audio>
+  </div>
+
+</div>
+
+  <div class="mask-right"></div>
+<div id="nextBtn">NEXT</div>
+
+<script>
+let currentAudio = null;
+
+  document.querySelectorAll('.card').forEach(card => {
+    const audio = card.querySelector('audio');
+
+   card.addEventListener('click', (e) => {
+  e.stopPropagation(); 
+
+  
+  document.querySelectorAll('.card').forEach(c => {
+    c.style.animationPlayState = 'paused';
+  });
+
+  // 音声を再生
+  if (audio) {
+    if (currentAudio && currentAudio !== audio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    }
+    currentAudio = audio;
+    audio.currentTime = 0;
+    audio.play();
+  }
+});
+
+    
+    if (audio) {
+      audio.addEventListener('ended', () => {
+        document.querySelectorAll('.card').forEach(c => {
+          c.style.animationPlayState = 'running';
+        });
+      });
+    }
+  });
+
+  document.body.addEventListener('click', () => {
+    if (currentAudio && !currentAudio.paused) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+      currentAudio = null;
+
+      document.querySelectorAll('.card').forEach(c => {
+        c.style.animationPlayState = 'running';
+      });
+    }
+  });
+const nextBtn = document.getElementById('nextBtn');
+
+nextBtn.addEventListener('click', () => {
+  window.location.href = "../generator/generator.html"; 
+});
+
+</script></body>
+</html>
